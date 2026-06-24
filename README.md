@@ -1,6 +1,6 @@
-# ¿Metió un gol hoy? — Messi Goal Tracker
+# Messi convirtió un gol hoy? — Messi Goal Tracker
 
-Consultá todos los goles de Lionel Messi a lo largo de su carrera. Una SPA que responde una pregunta simple: **¿metió un gol hoy?**
+Consultá todos los goles de Lionel Messi a lo largo de su carrera. Una SPA que responde una pregunta simple: **¿convirtió un gol hoy?**
 
 ## Stack
 
