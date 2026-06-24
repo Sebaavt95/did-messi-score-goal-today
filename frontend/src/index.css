@@ -1,0 +1,683 @@
+/* Global resets and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #131313;
+  --surface: #201f1f;
+  --surface-high: #2a2a2a;
+  --gold: #f2ca50;
+  --blue: #89d0ed;
+  --text-primary: #e5e2e1;
+  --text-secondary: #d0c5af;
+  --outline: #99907c;
+  --radius-card: 8px;
+  --radius-container: 12px;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utility classes */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* react-day-picker overrides — Elite Pitch design */
+.rdp-root {
+  --rdp-accent-color: var(--gold);
+  --rdp-accent-background-color: rgba(242, 202, 80, 0.12);
+  --rdp-background-color: transparent;
+  --rdp-day_button-border-radius: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rdp-root:focus-visible {
+  outline: none;
+}
+
+/* Month caption: headline-md (24px, 600), centered */
+.rdp-month_caption {
+  text-align: center;
+  padding: 0;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Nav buttons: rounded chevron buttons */
+.rdp-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.rdp-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.rdp-nav button:hover {
+  background-color: var(--surface-container-highest);
+  color: var(--gold);
+}
+
+/* Weekday headers: label-md (14px, 600, uppercase) */
+.rdp-weekday {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-bottom: 8px;
+}
+
+/* Day cell: body-md (16px, 400) */
+.rdp-day_button {
+  font-size: 16px;
+  font-weight: 400;
+  color: #d0cdcd;
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s;
+}
+
+.rdp-day_button:hover:not([disabled]) {
+  background-color: var(--surface-container-highest) !important;
+}
+
+.rdp-day_button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Selected day: gold ring (1px border) + gold text bold */
+.rdp-selected .rdp-day_button {
+  background-color: rgba(242, 202, 80, 0.12) !important;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  font-weight: 700;
+}
+
+/* Days outside current month: muted */
+.rdp-day_button[disabled] {
+  opacity: 0.3;
+}
+
+/* Reserve fixed space for ball indicator on ALL days so alignment is consistent */
+.rdp-day_button::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  line-height: 1;
+  font-size: 9px;
+}
+
+/* Show ball only on goal days */
+.day-has-goal .rdp-day_button::after {
+  content: '⚽';
+}
+
+/* ============================================================
+   Shared error box
+   ============================================================ */
+
+.error-box {
+  background-color: rgba(220, 80, 80, 0.12);
+  border: 1px solid rgba(220, 80, 80, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+  color: #f08080;
+  margin-top: 16px;
+}
+
+/* ============================================================
+   Today page
+   ============================================================ */
+
+.today-header {
+  margin-bottom: 24px;
+}
+
+.today-date {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--outline);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.today-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Hero block — shared base */
+.today-hero {
+  border-radius: 16px;
+  padding: 32px 20px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.today-hero__ball {
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* Hero — yes (scored) */
+.today-hero--yes {
+  background: linear-gradient(160deg, rgba(242, 202, 80, 0.14) 0%, rgba(242, 202, 80, 0.04) 100%);
+  border: 1px solid rgba(242, 202, 80, 0.3);
+}
+
+.today-hero__number {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.today-hero__label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Hero — no (didn't score) */
+.today-hero--no {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(153, 144, 124, 0.2);
+}
+
+.today-hero__no-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.today-hero__no-sub {
+  font-size: 0.85rem;
+  color: var(--outline);
+}
+
+/* Matches section below hero */
+.today-matches__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--outline);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   Match card
+   ============================================================ */
+
+.match-card {
+  background-color: var(--surface);
+  border: 1px solid rgba(153, 144, 124, 0.25);
+  border-left-width: 3px;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.match-card--win  { border-left-color: var(--gold); }
+.match-card--draw { border-left-color: var(--outline); }
+.match-card--loss { border-left-color: rgba(153, 144, 124, 0.25); }
+
+/* Main row: teams left, score right */
+.match-card__main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.match-card__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.match-card__team {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.match-card__team--messi {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.match-card__vs {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--outline);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+
+/* Score block */
+.match-card__score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.match-card__score-num {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--outline);
+  line-height: 1;
+  min-width: 18px;
+  text-align: center;
+}
+
+.match-card__score-num--bold {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.match-card__score-sep {
+  font-size: 1rem;
+  color: rgba(153, 144, 124, 0.4);
+  line-height: 1;
+}
+
+/* Meta row */
+.match-card__meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.match-card__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background-color: rgba(153, 144, 124, 0.1);
+  border: 1px solid rgba(153, 144, 124, 0.2);
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.match-card__badge--year {
+  color: var(--blue);
+  background-color: rgba(137, 208, 237, 0.08);
+  border-color: rgba(137, 208, 237, 0.25);
+}
+
+/* Minutes row */
+.match-card__minutes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.match-card__minutes-icon {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.match-card__pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background-color: rgba(242, 202, 80, 0.1);
+  border: 1px solid rgba(242, 202, 80, 0.28);
+  color: var(--gold);
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   Stats page
+   ============================================================ */
+
+.stats-header {
+  margin-bottom: 24px;
+}
+
+.stats-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.stats-subtitle {
+  font-size: 0.85rem;
+  color: var(--outline);
+  font-weight: 500;
+}
+
+/* Hero card — total goals */
+.stats-hero {
+  background: linear-gradient(160deg, rgba(242, 202, 80, 0.13) 0%, rgba(242, 202, 80, 0.03) 100%);
+  border: 1px solid rgba(242, 202, 80, 0.28);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.stats-hero__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--outline);
+  margin-bottom: 8px;
+}
+
+.stats-hero__value {
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+
+.stats-hero__sub {
+  font-size: 0.8rem;
+  color: var(--outline);
+}
+
+/* Stat cards grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Make the first stat card span full width on its own row */
+.stats-grid > :first-child {
+  grid-column: 1 / -1;
+}
+
+.stats-card {
+  background-color: var(--surface);
+  border: 1px solid rgba(153, 144, 124, 0.2);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-card__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stats-card__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--outline);
+}
+
+.stats-card__value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* ============================================================
+   Calendar page
+   ============================================================ */
+
+.cal-header {
+  margin-bottom: 24px;
+}
+
+.cal-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.cal-subtitle {
+  font-size: 0.85rem;
+  color: var(--outline);
+  font-weight: 500;
+}
+
+.cal-picker-wrap {
+  background-color: var(--surface-high);
+  border: 1px solid rgba(77, 70, 53, 0.8);
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-bottom: 28px;
+}
+
+/* Results panel */
+.cal-results__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cal-results__date {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.cal-results__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.cal-results__badge--goal {
+  background-color: rgba(242, 202, 80, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(242, 202, 80, 0.35);
+}
+
+.cal-results__badge--empty {
+  background-color: rgba(153, 144, 124, 0.1);
+  color: var(--outline);
+  border: 1px solid rgba(153, 144, 124, 0.2);
+}
+
+.cal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(153, 144, 124, 0.15);
+}
+
+.cal-empty__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.cal-empty__text {
+  font-size: 0.95rem;
+  color: var(--outline);
+  text-align: center;
+}
+
+/* ============================================================
+   Bottom navigation bar
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: rgba(20, 19, 19, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(153, 144, 124, 0.18);
+  /* Safe area for iOS home indicator */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.navbar-inner {
+  display: flex;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6px 8px 4px;
+  gap: 4px;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 12px;
+  color: #6b6456;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  position: relative;
+}
+
+.nav-item:hover:not(.nav-item--active) {
+  color: #99907c;
+  background-color: rgba(153, 144, 124, 0.08);
+}
+
+.nav-item--active {
+  color: #f2ca50;
+  background-color: rgba(242, 202, 80, 0.1);
+}
+
+.nav-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 28px;
+  border-radius: 10px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.nav-item--active .nav-icon-wrap {
+  background-color: rgba(242, 202, 80, 0.15);
+  transform: translateY(-1px);
+}
+
+.nav-label {
+  transition: opacity 0.18s ease;
+}
+
+.nav-item:not(.nav-item--active) .nav-label {
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Skeleton animation */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-high) 50%,
+    var(--surface) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-card);
+}
