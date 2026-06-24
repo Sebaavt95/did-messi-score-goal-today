@@ -2,6 +2,8 @@
 
 Consultá todos los goles de Lionel Messi a lo largo de su carrera. Una SPA que responde una pregunta simple: **¿convirtió un gol hoy?**
 
+🌐 **Producción**: [did-messi-score-goal-today.netlify.app](https://did-messi-score-goal-today.netlify.app/)
+
 ## Stack
 
 | Capa | Tecnología |
@@ -91,13 +93,15 @@ Genera el frontend estático en `frontend/dist/`.
 
 ### Frontend (estático)
 
+Deployado en **Netlify**: [did-messi-score-goal-today.netlify.app](https://did-messi-score-goal-today.netlify.app/)
+
 El build de Vite genera archivos estáticos que podés hostear en:
 
 - **[Vercel](https://vercel.com)**: conectá el repo, elegí `frontend/` como root, `build` → `npm run build`, `output` → `dist`.
 - **[Netlify](https://netlify.com)**: mismo approach.
 - **Cualquier CDN**: serví `frontend/dist/` como static site.
 
-Configurá el proxy para que `/api/*` apunte a tu backend en producción.
+Configurá la variable de entorno `VITE_API_URL` con la URL del backend en producción.
 
 ### Backend (Node.js)
 
