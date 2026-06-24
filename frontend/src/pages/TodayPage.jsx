@@ -21,7 +21,11 @@ function localTodayMMDD() {
 
 function SkeletonCard() {
   return (
-    <div className="skeleton" style={{ height: '108px', marginBottom: '12px' }} aria-hidden="true" />
+    <div
+      className="skeleton"
+      style={{ height: '108px', marginBottom: '12px' }}
+      aria-hidden="true"
+    />
   );
 }
 
@@ -31,7 +35,9 @@ function GoalHero({ count }) {
       <span className="today-hero__ball">⚽</span>
       <p className="today-hero__number">{count}</p>
       <p className="today-hero__label">
-        {count === 1 ? 'gol convertido hoy en la historia' : 'goles convertidos hoy en la historia'}
+        {count === 1
+          ? 'gol convertido hoy en la historia'
+          : 'goles convertidos hoy en la historia'}
       </p>
     </div>
   );
@@ -42,7 +48,9 @@ function NoGoalHero() {
     <div className="today-hero today-hero--no">
       <span className="today-hero__ball">🥅</span>
       <p className="today-hero__no-label">Ningún gol en esta fecha</p>
-      <p className="today-hero__no-sub">Al menos en toda la historia registrada.</p>
+      <p className="today-hero__no-sub">
+        Al menos en toda la historia registrada.
+      </p>
     </div>
   );
 }
@@ -62,12 +70,19 @@ export default function TodayPage() {
     <section>
       <div className="today-header">
         <p className="today-date">{capitalizedDate}</p>
-        <h1 className="today-title">¿Metió un gol hoy?</h1>
+        <h1 className="today-title">¿Messi convirtió un gol hoy?</h1>
       </div>
 
       {isLoading && (
         <div className="today-loading">
-          <div className="skeleton" style={{ height: '160px', borderRadius: '16px', marginBottom: '24px' }} />
+          <div
+            className="skeleton"
+            style={{
+              height: '160px',
+              borderRadius: '16px',
+              marginBottom: '24px',
+            }}
+          />
           <SkeletonCard />
           <SkeletonCard />
         </div>
@@ -86,7 +101,7 @@ export default function TodayPage() {
           {data.count > 0 && (
             <div className="today-matches">
               <p className="today-matches__label">Partidos en los que anotó</p>
-              {(data.matches ?? []).map((match) => (
+              {(data.matches ?? []).map(match => (
                 <MatchCard key={match.id} match={match} />
               ))}
             </div>

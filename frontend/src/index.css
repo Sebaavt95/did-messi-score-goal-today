@@ -1,5 +1,7 @@
 /* Global resets and base styles */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -18,7 +20,8 @@
   --radius-container: 12px;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   background-color: var(--bg);
   color: var(--text-primary);
@@ -89,7 +92,9 @@ a {
   height: 36px;
   border-radius: 50%;
   color: var(--text-secondary);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .rdp-nav button:hover {
@@ -192,6 +197,7 @@ a {
 }
 
 .today-title {
+  text-align: center;
   font-size: 2rem;
   font-weight: 800;
   color: var(--text-primary);
@@ -219,7 +225,11 @@ a {
 
 /* Hero — yes (scored) */
 .today-hero--yes {
-  background: linear-gradient(160deg, rgba(242, 202, 80, 0.14) 0%, rgba(242, 202, 80, 0.04) 100%);
+  background: linear-gradient(
+    160deg,
+    rgba(242, 202, 80, 0.14) 0%,
+    rgba(242, 202, 80, 0.04) 100%
+  );
   border: 1px solid rgba(242, 202, 80, 0.3);
 }
 
@@ -277,9 +287,15 @@ a {
   margin-bottom: 10px;
 }
 
-.match-card--win  { border-left-color: var(--gold); }
-.match-card--draw { border-left-color: var(--outline); }
-.match-card--loss { border-left-color: rgba(153, 144, 124, 0.25); }
+.match-card--win {
+  border-left-color: var(--gold);
+}
+.match-card--draw {
+  border-left-color: var(--outline);
+}
+.match-card--loss {
+  border-left-color: rgba(153, 144, 124, 0.25);
+}
 
 /* Main row: teams left, score right */
 .match-card__main {
@@ -424,7 +440,11 @@ a {
 
 /* Hero card — total goals */
 .stats-hero {
-  background: linear-gradient(160deg, rgba(242, 202, 80, 0.13) 0%, rgba(242, 202, 80, 0.03) 100%);
+  background: linear-gradient(
+    160deg,
+    rgba(242, 202, 80, 0.13) 0%,
+    rgba(242, 202, 80, 0.03) 100%
+  );
   border: 1px solid rgba(242, 202, 80, 0.28);
   border-radius: 16px;
   padding: 28px 24px 24px;
@@ -626,7 +646,9 @@ a {
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
   position: relative;
 }
 
@@ -647,7 +669,9 @@ a {
   width: 36px;
   height: 28px;
   border-radius: 10px;
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .nav-item--active .nav-icon-wrap {
@@ -666,8 +690,12 @@ a {
 /* ============================================================
    Skeleton animation */
 @keyframes shimmer {
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
 }
 
 .skeleton {
